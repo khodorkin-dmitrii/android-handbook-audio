@@ -1,7 +1,8 @@
 package com.yavin.androidhandbookaudio.ui.components
 
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.annotation.DrawableRes
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.res.painterResource
+import com.yavin.androidhandbookaudio.R
 import com.yavin.androidhandbookaudio.domain.model.AppThemeMode
 
 @Composable
@@ -19,15 +22,26 @@ fun ThemeModeAction(
     onCycleThemeMode: (Offset) -> Unit,
 ) {
     var buttonCenter by remember { mutableStateOf(Offset.Unspecified) }
-    TextButton(
+    IconButton(
         onClick = { onCycleThemeMode(buttonCenter) },
         modifier = Modifier.onGloballyPositioned { coordinates ->
             buttonCenter = coordinates.boundsInRoot().center
         },
     ) {
-        Text("${themeMode.label} theme")
+        Icon(
+            painter = painterResource(themeMode.iconRes),
+            contentDescription = "${themeMode.label} theme. Switch to ${themeMode.next().label} theme",
+        )
     }
 }
+
+@get:DrawableRes
+private val AppThemeMode.iconRes: Int
+    get() = when (this) {
+        AppThemeMode.SYSTEM -> R.drawable.ic_routine_24
+        AppThemeMode.LIGHT -> R.drawable.ic_light_mode_24
+        AppThemeMode.DARK -> R.drawable.ic_dark_mode_24
+    }
 
 private val AppThemeMode.label: String
     get() = when (this) {
